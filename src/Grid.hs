@@ -73,8 +73,8 @@ findOnGrid xs n = Map.filter (== n) xs
 printGrid :: [[a]] -> (a -> Text) -> IO ()
 printGrid xs prettify = mapM_ (TIO.putStrLn . T.concat) (createGrid (prettify <$> gridify xs))
 
-printGridMap :: Map (Int, Int) a -> (a -> Text) -> IO ()
-printGridMap grid prettify = mapM_ (TIO.putStrLn . T.concat) (createGrid (Map.map prettify grid))
+printGridMap :: (a -> Text) -> Map (Int, Int) a -> IO ()
+printGridMap prettify grid = mapM_ (TIO.putStrLn . T.concat) (createGrid (Map.map prettify grid))
 
 createGrid :: Map (Int, Int) a -> [[a]]
 createGrid grid =
