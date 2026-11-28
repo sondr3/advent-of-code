@@ -41,7 +41,7 @@ parseAoC :: (Show i, NFData i) => AoC i -> IO ()
 parseAoC m@AoC{parser} = do
   day <- puzzle m
   forM_ (puzzles day) $ \i -> do
-    case testParseInput parser (comment i) (input i) of
+    case testParseInput parser (name i) (input i) of
       Left err -> error $ "Failed to parse input: " <> err
       Right v -> prettyPrint (show v)
 

@@ -21,11 +21,11 @@ testInput i AoC{..} = do
   let n = fromMaybe "input" (name i)
 
   it (T.unpack $ "should solve part 1 on input " <> n) $ do
-    p <- parseInput parser (comment i) (input i)
+    p <- parseInput parser (name i) (input i)
     runPart part1 p (answer1 i)
 
   it (T.unpack $ "should solve part 2 on input " <> n) $ do
-    p <- parseInput parser (comment i) (input i)
+    p <- parseInput parser (name i) (input i)
     runPart part2 p (answer2 i)
 
 runPart :: (i -> Answer) -> i -> Answer -> IO ()
