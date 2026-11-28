@@ -18,11 +18,15 @@ testDay m@AoC{..} = describe (T.unpack $ "day " <> padDay day) $ do
 
 testInput :: (Show i, NFData i) => Input -> AoC i -> Spec
 testInput i AoC{..} = do
-  p <- parseInput parser (comment i) (input i)
   let n = fromMaybe "input" (name i)
 
-  it (T.unpack $ "should solve part 1 on input " <> n) $ runPart part1 p (answer1 i)
-  it (T.unpack $ "should solve part 2 on input " <> n) $ runPart part2 p (answer2 i)
+  it (T.unpack $ "should solve part 1 on input " <> n) $ do
+    p <- parseInput parser (comment i) (input i)
+    runPart part1 p (answer1 i)
+
+  it (T.unpack $ "should solve part 2 on input " <> n) $ do
+    p <- parseInput parser (comment i) (input i)
+    runPart part2 p (answer2 i)
 
 runPart :: (i -> Answer) -> i -> Answer -> IO ()
 runPart _ _ Unanswered = pure ()

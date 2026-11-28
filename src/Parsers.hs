@@ -9,7 +9,7 @@ import Data.Text qualified as T
 import Data.Void (Void)
 import Text.Megaparsec
 import Text.Megaparsec qualified as M hiding (getInput)
-import Text.Megaparsec.Char (alphaNumChar, eol, hspace)
+import Text.Megaparsec.Char (alphaNumChar, eol, hspace, space)
 import Text.Megaparsec.Char.Lexer qualified as L
 
 type Parser = Parsec Void Text
@@ -34,7 +34,7 @@ eolf :: Parser ()
 eolf = eol $> () <|> eof
 
 testParseInput :: Parser i -> Maybe Text -> Text -> Either String i
-testParseInput parser name input = case M.parse parser (T.unpack $ fromMaybe "input" name) input of
+testParseInput parser name input = case M.parse (parser <* space <* eof) (T.unpack $ fromMaybe "input" name) input of
   Left err -> Left $ M.errorBundlePretty err
   Right a -> Right a
 

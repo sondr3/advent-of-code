@@ -29,7 +29,7 @@ go ("*" : xs) = product $ map read xs
 go _ = error "type check"
 
 parser :: Parser Input
-parser = lines . T.unpack <$> getInput
+parser = lines . T.unpack <$> takeRest
 
 day06 :: AoC Input
 day06 = mkAoC parser partA partB D6 Y25
