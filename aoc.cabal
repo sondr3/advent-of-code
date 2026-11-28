@@ -118,7 +118,6 @@ executable aoc
     process ^>=1.6,
     stache ^>=2.4,
     text ^>=2.1,
-    text-display ^>=1.0,
 
 test-suite aoc-test
   import: config
