@@ -37,7 +37,7 @@ import Text.Megaparsec (errorBundlePretty, runParser)
 import Utils (uHead, whenJust)
 import Year (Year (..), longYear)
 
-parseAoC :: (Show i, NFData i) => AoC i -> IO ()
+parseAoC :: (Show i) => AoC i -> IO ()
 parseAoC m@AoC{parser} = do
   day <- puzzle m
   forM_ (puzzles day) $ \i -> do
@@ -48,18 +48,18 @@ parseAoC m@AoC{parser} = do
 puzzle :: AoC i -> IO Puzzle
 puzzle AoC{day, year} = getDayPuzzle day year
 
-inputs :: (Show i, NFData i) => AoC i -> IO [i]
+inputs :: AoC i -> IO [i]
 inputs AoC{..} = do
   ps <- getDayPuzzle day year
   mapM (parseDay parser) (NE.toList $ puzzles ps)
 
-puzzleExample :: (Show i, NFData i) => AoC i -> IO i
+puzzleExample :: AoC i -> IO i
 puzzleExample aoc = uHead <$> inputs aoc
 
-puzzleInput :: (Show i, NFData i) => AoC i -> IO i
+puzzleInput :: AoC i -> IO i
 puzzleInput aoc = last <$> inputs aoc
 
-puzzleInputN :: (Show i, NFData i) => AoC i -> Int -> IO i
+puzzleInputN :: AoC i -> Int -> IO i
 puzzleInputN aoc i = do
   is <- inputs aoc
   if i >= length is
@@ -94,7 +94,7 @@ runPart solver i answer part = do
               TIO.putStr $ " correct: " <> display res
       TIO.putStrLn ""
 
-benchmark :: (Show i, NFData i) => AoC i -> IO ()
+benchmark :: (NFData i) => AoC i -> IO ()
 benchmark a@AoC{..} = do
   parsed <- puzzleInput a
   ps <- puzzle a
@@ -122,7 +122,7 @@ solveInput i parser part1 part2 = do
 parseDay :: (Applicative f) => Parser b -> Input -> f b
 parseDay p (Input{input, name}) = either error pure $ testParseInput p name input
 
-solve :: (Show i, NFData i) => AoC i -> IO ()
+solve :: AoC i -> IO ()
 solve AoC{..} = do
   TIO.putStrLn $ "Answer for " <> display year <> ", day " <> padDay day
   docs <- getDayPuzzle day year
@@ -131,16 +131,16 @@ solve AoC{..} = do
     solveInput input parser part1 part2
 
 data AoC i = AoC
-  { parser :: (Show i, NFData i) => Parser i,
-    part1 :: (Show i) => i -> Answer,
-    part2 :: (Show i) => i -> Answer,
+  { parser :: Parser i,
+    part1 :: i -> Answer,
+    part2 :: i -> Answer,
     day :: Day,
     year :: Year
   }
 
 type role AoC nominal
 
-instance (Show i) => Show (AoC i) where
+instance Show (AoC i) where
   show AoC{..} = "AoC { year = " <> show year <> ", day = " <> show day <> " }"
 
 mkAoC ::

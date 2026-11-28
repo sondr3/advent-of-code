@@ -10,13 +10,13 @@ import Parsers (parseInput)
 import Puzzle.Types (Answer (..), Input (..), Puzzle (..))
 import Test.Hspec (Spec, describe, it, runIO, shouldBe, shouldNotBe)
 
-testDay :: (Show i, NFData i) => AoC i -> Spec
+testDay :: AoC i -> Spec
 testDay m@AoC{..} = describe (T.unpack $ "day " <> padDay day) $ do
   ps <- runIO (getDayPuzzle day year)
   forM_ (puzzles ps) $ \input -> do
     testInput input m
 
-testInput :: (Show i, NFData i) => Input -> AoC i -> Spec
+testInput :: Input -> AoC i -> Spec
 testInput i AoC{..} = do
   let n = fromMaybe "input" (name i)
 
