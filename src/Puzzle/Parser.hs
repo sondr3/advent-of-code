@@ -12,13 +12,13 @@ import Data.Text qualified as T
 import Data.Void (Void)
 import Puzzle.Types
 import Text.Megaparsec
-import Text.Megaparsec.Char (alphaNumChar, eol, space1, spaceChar)
+import Text.Megaparsec.Char (eol, space1)
 import Text.Megaparsec.Char.Lexer qualified as L
 
 type Parser = Parsec Void Text
 
 sc :: Parser ()
-sc = L.space space1 (L.skipLineComment "--") (L.skipLineComment "--")
+sc = L.space space1 empty empty
 
 lexeme :: Parser a -> Parser a
 lexeme = L.lexeme sc
@@ -36,13 +36,10 @@ quoted :: Parser a -> Parser a
 quoted = between (symbol "\"") (symbol "\"")
 
 text :: Parser Text
-text = T.pack <$> some (alphaNumChar <|> spaceChar)
+text = takeWhile1P Nothing (/= '"')
 
 quote :: Parser Text
 quote = quoted text
-
-braces :: Parser a -> Parser a
-braces = between (symbol "{") (symbol "}")
 
 parseBody :: Parser Text
 parseBody = T.dropWhileEnd (== '\n') . T.concat <$> some (notFollowedBy (chunk "#{") >> takeWhileP (Just "body") (/= '\n') <> eol <?> "File body")
@@ -57,13 +54,16 @@ parseInput = do
 
 parseHeader :: Parser (Answer, Answer, Maybe Text, Maybe Text)
 parseHeader = do
-  void (symbol "#" <?> "hash")
-  braces $ do
-    name <- parseText "name" <* optional comma
-    p1 <- (parseAnswer "p1" <|> pure Unanswered) <* optional comma
-    p2 <- (parseAnswer "p2" <|> pure Unanswered) <* optional comma
-    cmt <- parseText "comment"
-    pure (p1, p2, name, cmt)
+  void ((symbol "#" <?> "hash") <* single '{' <?> "opening")
+
+  name <- parseText "name" <* optional comma
+  p1 <- (parseAnswer "p1" <|> pure Unanswered) <* optional comma
+  p2 <- (parseAnswer "p2" <|> pure Unanswered) <* optional comma
+  cmt <- parseText "comment"
+
+  void ((single '}' <?> "closing") <* (eol <?> "ending"))
+
+  pure (p1, p2, name, cmt)
 
 parseText :: Text -> Parser (Maybe Text)
 parseText t = try . optional $ symbol t *> equals *> choice [quote, text]
