@@ -47,12 +47,13 @@ jobs:
           path: ${{ steps.setup.outputs.cabal-store }}
           key: ${{ steps.cache.outputs.cache-primary-key }}
 
-      - name: Formatting
-        uses: haskell-actions/run-ormolu@v21
+      - name: Set up Tilia
+        uses: mrkkrp/setup-tilia@v3
         with:
-          pattern: |
-            **/*.hs
-            !DayXX.hs
+          version: "0.1.4.0"
+
+      - name: Formatting
+        run: tilia check
 
       - name: "Set up HLint"
         uses: haskell-actions/hlint-setup@v2

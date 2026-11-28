@@ -38,7 +38,7 @@ import Utils (uHead, whenJust)
 import Year (Year (..), longYear)
 
 parseAoC :: (Show i, NFData i) => AoC i -> IO ()
-parseAoC m@AoC {parser} = do
+parseAoC m@AoC{parser} = do
   day <- puzzle m
   forM_ (puzzles day) $ \i -> do
     case testParseInput parser (comment i) (input i) of
@@ -46,10 +46,10 @@ parseAoC m@AoC {parser} = do
       Right v -> prettyPrint (show v)
 
 puzzle :: AoC i -> IO Puzzle
-puzzle AoC {day, year} = getDayPuzzle day year
+puzzle AoC{day, year} = getDayPuzzle day year
 
 inputs :: (Show i, NFData i) => AoC i -> IO [i]
-inputs AoC {..} = do
+inputs AoC{..} = do
   ps <- getDayPuzzle day year
   mapM (parseDay parser) (NE.toList $ puzzles ps)
 
@@ -95,7 +95,7 @@ runPart solver i answer part = do
       TIO.putStrLn ""
 
 benchmark :: (Show i, NFData i) => AoC i -> IO ()
-benchmark a@AoC {..} = do
+benchmark a@AoC{..} = do
   parsed <- puzzleInput a
   ps <- puzzle a
 
@@ -120,10 +120,10 @@ solveInput i parser part1 part2 = do
   runPart part2 parsed (answer2 i) 2
 
 parseDay :: (Applicative f) => Parser b -> Input -> f b
-parseDay p (Input {input, name}) = either error pure $ testParseInput p name input
+parseDay p (Input{input, name}) = either error pure $ testParseInput p name input
 
 solve :: (Show i, NFData i) => AoC i -> IO ()
-solve AoC {..} = do
+solve AoC{..} = do
   TIO.putStrLn $ "Answer for " <> display year <> ", day " <> padDay day
   docs <- getDayPuzzle day year
   forM_ (puzzles docs) $ \input -> do
@@ -141,7 +141,7 @@ data AoC i = AoC
 type role AoC nominal
 
 instance (Show i) => Show (AoC i) where
-  show AoC {..} = "AoC { year = " <> show year <> ", day = " <> show day <> " }"
+  show AoC{..} = "AoC { year = " <> show year <> ", day = " <> show day <> " }"
 
 mkAoC ::
   -- | Parser

@@ -13,7 +13,7 @@ import System.IO (Handle, IOMode (WriteMode), hClose, openFile)
 import System.OsPath (OsPath, decodeUtf)
 
 writePuzzle :: Puzzle -> OsPath -> IO ()
-writePuzzle (Puzzle {puzzles}) p = do
+writePuzzle (Puzzle{puzzles}) p = do
   path <- decodeUtf p
   file <- openFile path WriteMode
   mapM_ (`writeInput` file) puzzles
@@ -35,10 +35,10 @@ writeInput i handle = do
   pure ()
 
 writeName :: Input -> Text
-writeName (Input {name}) = writeText name "name"
+writeName (Input{name}) = writeText name "name"
 
 writeComment :: Input -> Text
-writeComment (Input {comment}) = writeText comment "comment"
+writeComment (Input{comment}) = writeText comment "comment"
 
 writeText :: Maybe Text -> Text -> Text
 writeText (Just t) k = k <> "= \"" <> t <> "\""
@@ -50,7 +50,7 @@ writeAnswer NilAnswer p = p <> " = nil"
 writeAnswer (IntAnswer a) p = p <> " = " <> display a
 
 writeP1 :: Input -> Text
-writeP1 (Input {answer1}) = writeAnswer answer1 "p1"
+writeP1 (Input{answer1}) = writeAnswer answer1 "p1"
 
 writeP2 :: Input -> Text
-writeP2 (Input {answer2}) = writeAnswer answer2 "p2"
+writeP2 (Input{answer2}) = writeAnswer answer2 "p2"

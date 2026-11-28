@@ -37,7 +37,7 @@ instance Eq Answer where
   Unanswered == Unanswered = True
   _ == _ = False
 
-newtype Puzzle = Puzzle {puzzles :: NonEmpty Input}
+newtype Puzzle = Puzzle{puzzles :: NonEmpty Input}
   deriving stock (Show, Eq)
 
 data Input = Input

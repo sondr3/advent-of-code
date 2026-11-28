@@ -39,10 +39,10 @@ data Command
   = New NewOptions
   | Solve SolveOptions
 
-data App = App {_optCommand :: Command, _verbose :: Bool}
+data App = App{_optCommand :: Command, _verbose :: Bool}
 
 writeTemplate :: NewOptions -> IO ()
-writeTemplate NewOptions {..} = do
+writeTemplate NewOptions{..} = do
   f <- TIO.readFile "app/DayXX.stache"
   case compileMustacheText "day" f of
     Left err -> putStrLn (errorBundlePretty err)
@@ -56,7 +56,7 @@ writeTemplate NewOptions {..} = do
           callCommand "cabal-gild -i aoc.cabal -o aoc.cabal"
 
 readPuzzle :: NewOptions -> IO ()
-readPuzzle NewOptions {..} = do
+readPuzzle NewOptions{..} = do
   inputs <- runInputT defaultSettings (loop [])
   path <- encodeUtf (T.unpack ("inputs/" <> longYear year <> "/day" <> padDay day <> ".aoc"))
   writePuzzle (Puzzle (NE.fromList $ reverse inputs)) path
@@ -100,7 +100,7 @@ readInput prompt = outputStrLn (T.unpack prompt) *> loop []
         Just line -> loop (T.pack line : acc)
 
 solveDay :: SolveOptions -> IO ()
-solveDay SolveOptions {..} = do
+solveDay SolveOptions{..} = do
   let sols = case year of
         Y23 -> Year.Y23.solutions
         Y24 -> Year.Y24.solutions
@@ -112,7 +112,7 @@ solveDay SolveOptions {..} = do
 findDay :: Day -> [Solution] -> Maybe Solution
 findDay d = find go
   where
-    go (Solution (AoC {..})) = day == d
+    go (Solution (AoC{..})) = day == d
 
 run :: App -> IO ()
 run (App (Solve o) _) = solveDay o

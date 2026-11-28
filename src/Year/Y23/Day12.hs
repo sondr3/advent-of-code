@@ -24,7 +24,7 @@ data Spring
   deriving anyclass (NFData)
 
 instance HasTrie Spring where
-  newtype Spring :->: a = SpringTrie {unSpringTrie :: Reg Spring :->: a}
+  newtype Spring :->: a = SpringTrie{unSpringTrie :: Reg Spring :->: a}
   trie = trieGeneric SpringTrie
   untrie = untrieGeneric unSpringTrie
   enumerate = enumerateGeneric unSpringTrie
