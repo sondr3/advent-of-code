@@ -37,9 +37,9 @@ partA = IntAnswer . countAntinodes . run (\(a, b) -> [uHead a, uHead b])
 
 partB :: Input -> Answer
 partB xs =
-  IntAnswer $
-    (\m -> countAntennas m + countAntinodes m) $
-      run (\(a, b) -> takeWhile (isOnGrid xs) a ++ takeWhile (isOnGrid xs) b) xs
+  IntAnswer
+    $ (\m -> countAntennas m + countAntinodes m)
+    $ run (\(a, b) -> takeWhile (isOnGrid xs) a ++ takeWhile (isOnGrid xs) b) xs
 
 run :: (([Position], [Position]) -> [Position]) -> Input -> Input
 run f xs = placeAntinodes xs $ findAntinodes f $ antennaPos xs
