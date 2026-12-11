@@ -60,7 +60,7 @@ jobs:
           key: ${{ steps.cache.outputs.cache-primary-key }}
 
       - name: Set up Tilia
-        uses: mrkkrp/setup-tilia@ef7b207bce43655fc711c2ed154155ecce391cfc # v3
+        uses: mrkkrp/setup-tilia@c672161c4d5ecd6233675b92f13279c055d4d933 # v6
         with:
           version: "0.1.4.0"
 
